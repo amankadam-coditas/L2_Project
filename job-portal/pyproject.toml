@@ -1,0 +1,32 @@
+[project]
+name = "job-portal"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "AmanKadam-16",email = "aman16112002kadam@gmail.com"}
+]
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi (>=0.117.1,<0.118.0)",
+    "uvicorn (>=0.37.0,<0.38.0)",
+    "pydantic[email] (>=2.11.9,<3.0.0)",
+    "sqlalchemy (>=2.0.43,<3.0.0)",
+    "psycopg2 (>=2.9.10,<3.0.0)",
+    "alembic (>=1.16.5,<2.0.0)",
+    "python-jose (>=3.5.0,<4.0.0)",
+    "passlib[bcrypt] (>=1.7.4,<2.0.0)",
+    "pydantic-settings (>=2.11.0,<3.0.0)",
+    "poethepoet (>=0.37.0,<0.38.0)",
+    "bcrypt (==4.3.0)"
+]
+
+[tool.poetry]
+packages = [{include = "job_portal", from = "src"}]
+
+[tool.poe.tasks]
+server = "uvicorn src.job_portal.main:app --reload"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
